@@ -31,10 +31,10 @@ jobs:
           ffmpeg -y -ss 00:20:21 -to 00:21:18 -i src/ref.mp4 -c:v libx264 -crf 22 -preset veryfast -c:a aac -b:a 128k out/clip_3_shradha.mp4
           ffmpeg -y -ss 00:29:09 -to 00:30:03 -i src/ref.mp4 -c:v libx264 -crf 22 -preset veryfast -c:a aac -b:a 128k out/clip_4_mukesh.mp4
 
-          ffmpeg -y -i out/clip_1_puran.mp4 -vf "fps=0.25,scale=480:-1,tile=4x3:padding=4:margin=4:color=0x111111" out/sheet_1_puran.png
-          ffmpeg -y -i out/clip_2_aryan.mp4 -vf "fps=0.20,scale=480:-1,tile=4x3:padding=4:margin=4:color=0x111111" out/sheet_2_aryan.png
-          ffmpeg -y -i out/clip_3_shradha.mp4 -vf "fps=0.25,scale=480:-1,tile=4x3:padding=4:margin=4:color=0x111111" out/sheet_3_shradha.png
-          ffmpeg -y -i out/clip_4_mukesh.mp4 -vf "fps=0.25,scale=480:-1,tile=4x3:padding=4:margin=4:color=0x111111" out/sheet_4_mukesh.png
+          ffmpeg -y -i out/clip_1_puran.mp4 -vf "fps=0.22,scale=480:-1,tile=4x3:padding=4:margin=4:color=0x111111" -frames:v 1 out/sheet_1_puran.png
+          ffmpeg -y -i out/clip_2_aryan.mp4 -vf "fps=0.15,scale=480:-1,tile=4x3:padding=4:margin=4:color=0x111111" -frames:v 1 out/sheet_2_aryan.png
+          ffmpeg -y -i out/clip_3_shradha.mp4 -vf "fps=0.20,scale=480:-1,tile=4x3:padding=4:margin=4:color=0x111111" -frames:v 1 out/sheet_3_shradha.png
+          ffmpeg -y -i out/clip_4_mukesh.mp4 -vf "fps=0.22,scale=480:-1,tile=4x3:padding=4:margin=4:color=0x111111" -frames:v 1 out/sheet_4_mukesh.png
 
       - name: Upload clips and keyframe sheets
         uses: actions/upload-artifact@v4
